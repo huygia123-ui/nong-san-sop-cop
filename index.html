@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nông Sản Địa Phương Sốp Cộp - Sơn La</title>
+  <style>
+    :root {
+      --primary-dark: #1b4d2e;
+      --primary: #2e7d32;
+      --primary-light: #e8f5e9;
+      --accent: #d97706;
+      --bg-page: #f4f7f2;
+      --text-main: #2d3748;
+      --text-muted: #5a675a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    header {
+      background: linear-gradient(135deg, #163d24 0%, #2e7d32 60%, #4caf50 100%);
+      color: white;
+      text-align: center;
+      padding: 55px 20px 48px;
+      position: relative;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-subtitle-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    header p {
+      margin: 12px auto 0;
+      max-width: 680px;
+      font-size: 17px;
+      font-style: italic;
+      color: #e8f5e9;
+    }
+
+    nav {
+      background-color: var(--primary-dark);
+      text-align: center;
+      padding: 12px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    nav a {
+      color: #f1f8e9;
+      text-decoration: none;
+      margin: 0 8px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.25s ease;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 30px auto;
+      padding: 0 18px;
+    }
+
+    section {
+      background: #ffffff;
+      padding: 30px;
+      margin-bottom: 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(27, 77, 46, 0.08);
+      border: 1px solid #e3ece0;
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: 24px;
+      margin-top: 0;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #c8e6c9;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 75px;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    .intro-lead {
+      font-size: 17px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      background-color: var(--primary-light);
+      border-left: 5px solid var(--accent);
+      padding: 15px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 0 0 18px 0;
+    }
+
+    .intro-text {
+      text-align: justify;
+      margin-bottom: 14px;
+    }
+
+    .product-item {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      border: 1px solid #dce8d9;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+      background-color: #fbfdfb;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(27, 77, 46, 0.12);
+    }
+
+    .product-item:nth-of-type(even) {
+      flex-direction: row-reverse;
+      background-color: #f6faf4;
+    }
+
+    .product-item figure {
+      margin: 0;
+      width: 310px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .img-box {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 2px solid #d4e6d0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-item img {
+  width: 100%;
+  height: 215px;
+  object-fit: contain;
+  background-color: #ffffff;
+  display: block;
+  transition: transform 0.4s ease;
+    }
+
+    .product-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .product-item figcaption {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 9px;
+      line-height: 1.45;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .product-info h3 {
+      margin: 0 0 10px 0;
+      color: var(--primary-dark);
+      font-size: 22px;
+    }
+
+    .product-info p {
+      margin: 0 0 10px 0;
+      text-align: justify;
+    }
+
+    .product-info ul {
+      margin: 12px 0 0 0;
+      padding: 12px 16px 12px 32px;
+      background-color: #eef6eb;
+      border-radius: 6px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .product-info li {
+      margin-bottom: 4px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .value-card {
+      background: linear-gradient(180deg, #f3faf2 0%, #ffffff 100%);
+      border: 1px solid #d4e6d0;
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .value-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .value-card h3 {
+      margin: 0 0 8px 0;
+      color: var(--primary-dark);
+      font-size: 18px;
+    }
+
+    .value-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    /* Khu vực đặt mua */
+    .order-note {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 18px 0;
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 14.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px 12px;
+      border: 1px solid #c8dac5;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-main);
+      background-color: #fbfdfb;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+      background-color: #ffffff;
+    }
+
+    .order-summary {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background-color: var(--primary-light);
+      border: 1px solid #c8e6c9;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-top: 4px;
+    }
+
+    .order-summary strong {
+      color: var(--primary-dark);
+      font-size: 17px;
+    }
+
+    .btn-order {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-order:hover {
+      background-color: #b45309;
+      transform: translateY(-1px);
+    }
+
+    .order-result {
+      grid-column: 1 / -1;
+      display: none;
+      background-color: #eef6eb;
+      border-left: 5px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      color: var(--primary-dark);
+      font-size: 15px;
+    }
+
+    .back-to-top-wrap {
+      max-width: 980px;
+      margin: -10px auto 18px;
+      padding: 0 36px;
+      text-align: right;
+    }
+
+    .back-to-top {
+      display: inline-block;
+      background-color: var(--primary-dark);
+      color: #f1f8e9;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 18px;
+      border: 1px solid #a5d6a7;
+      box-shadow: 0 2px 6px rgba(27, 77, 46, 0.15);
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .back-to-top:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: linear-gradient(135deg, #163d24 0%, #1b4d2e 100%);
+      color: #e8f5e9;
+      text-align: center;
+      padding: 26px 15px;
+      margin-top: 30px;
+      font-size: 14.5px;
+      border-top: 4px solid var(--accent);
+    }
+
+    footer p {
+      margin: 6px 0;
+    }
+
+    footer a {
+      color: #fcd34d;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      header h1 {
+        font-size: 26px;
+      }
+      .product-item,
+      .product-item:nth-of-type(even) {
+        flex-direction: column;
+      }
+      .product-item figure {
+        width: 100%;
+      }
+      .values-grid,
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="header-subtitle-top">Đặc sản vùng cao Sơn La</div>
+    <h1>NÔNG SẢN ĐỊA PHƯƠNG SỐP CỘP</h1>
+    <p>Hương vị đại ngàn biên giới – Kết tinh từ đất trời và bàn tay người vùng cao</p>
+  </header>
+
+  <nav>
+    <a href="#mo-dau">Mở đầu</a>
+    <a href="#san-pham">Chi tiết sản phẩm</a>
+    <a href="#gia-tri">Giá trị đặc trưng</a>
+    <a href="#dat-mua">Đặt mua</a>
+    <a href="#lien-he">Liên hệ</a>
+  </nav>
+
+  <div class="container">
+
+    <section id="mo-dau">
+      <h2>1. Mở đầu: Về miền nông sản biên viễn Sốp Cộp</h2>
+      <p class="intro-lead">
+        Giữa trùng điệp núi non nơi cực Tây tỉnh Sơn La, Sốp Cộp không chỉ được biết đến là vùng đất biên giới giàu truyền thống văn hóa mà còn là "cái nôi" của những sản vật nông nghiệp mang đậm hương vị tự nhiên.
+      </p>
+      <p class="intro-text">
+        Được bao bọc bởi những dãy núi cao, thung lũng màu mỡ cùng dòng suối Nậm Pột, Nậm Lạnh mát lành chảy quanh năm, khí hậu nơi đây có sự chênh lệch rõ rệt giữa ngày và đêm. Chính điều kiện tự nhiên đặc thù ấy đã giúp cây trồng tích tụ trọn vẹn vị ngọt thanh, hương thơm nồng nàn và dưỡng chất quý giá mà khó vùng đất nào có được.
+      </p>
+      <p class="intro-text">
+        Mỗi hạt gạo nếp dẻo thơm, từng trái cam mọng nước hay giọt mật ong rừng sánh vàng đều là thành quả từ sự cần cù, chịu thương chịu khó và kinh nghiệm canh tác truyền thống lâu đời của đồng bào các dân tộc Thái, Mông, Khơ Mú, Lào cùng sinh sống trên mảnh đất Sốp Cộp.
+      </p>
+    </section>
+
+    <section id="san-pham">
+      <h2>2. Khám phá chi tiết từng nông sản tiêu biểu</h2>
+
+      <article class="product-item">
+        <figure>
+          <div class="img-box">
+            <img src="images/nep-tan.jpg" alt="Gạo nếp tan Mường Và hạt tròn trắng ngần">
+          </div>
+          <figcaption>Hình 1: Gạo nếp tan Mường Và hạt tròn đều, trắng đục đặc trưng.</figcaption>
+        </figure>
+        <div class="product-info">
+          <span class="badge">Đặc sản nổi tiếng</span>
+          <h3>Gạo nếp tan Mường Và</h3>
+          <p>
+            Gạo nếp tan Mường Và được ví như "hạt ngọc của núi rừng", gắn liền với đời sống ẩm thực và lễ hội của người dân Sốp Cộp. Nhờ được gieo trồng trên cánh đồng Mường Và giàu phù sa và tưới tiêu bằng nguồn nước suối tự nhiên lạnh mát, hạt lúa cho ra những hạt gạo tròn mẩy, trắng đục.
+          </p>
+          <p>
+            Khi đồ thành xôi, hạt nếp chín dẻo quánh, bóng mượt và tỏa hương thơm dịu đặc trưng bay khắp gian bếp. Điểm đặc biệt nhất của nếp tan là dù để nguội qua nhiều giờ, xôi vẫn mềm dẻo mà không hề bị cứng hay sượng.
+          </p>
+          <ul>
+            <li><strong>Vùng trồng nổi tiếng:</strong> Xã Mường Và, huyện Sốp Cộp.</li>
+            <li><strong>Món ăn gắn liền:</strong> Xôi ngũ sắc, bánh chưng, cốm nếp, rượu men lá truyền thống.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="product-item">
+        <figure>
+          <div class="img-box">
+            <img src="images/cam-na-mon.jpg" alt="Cam nà mòn chín vàng mọng nước">
+          </div>
+          <figcaption>Hình 2: Cam Nà Mòn chín vàng trên sườn đồi, quả to mọng nước.</figcaption>
+        </figure>
+        <div class="product-info">
+          <span class="badge">Giống cam bản địa</span>
+          <h3>Cam Nà Mòn</h3>
+          <p>
+            Nhắc đến trái cây vùng cao Sốp Cộp, không thể bỏ qua giống cam Nà Mòn trĩu quả mỗi dịp cuối năm. Được trồng trên các sườn đồi thoáng nắng cùng khí hậu mát mẻ vùng biên giới, cam Nà Mòn cho những trái cam chín vàng rực rỡ, quả to tròn và cầm chắc tay.
+          </p>
+          <p>
+            Bóc lớp vỏ ra, mùi tinh dầu cam thơm mát lan tỏa ngay lập tức. Tép cam vàng đậm, mọng nước, mang vị ngọt thanh dịu nhẹ và hương thơm đặc trưng của giống cam bản địa, rất thích hợp để ăn tươi, ép nước hoặc làm quà biếu đặc sản địa phương.
+          </p>
+          <ul>
+            <li><strong>Vùng trồng nổi tiếng:</strong> Bản Nà Mòn, khu vực Mường Và – Sốp Cộp.</li>
+            <li><strong>Mùa thu hoạch rộ:</strong> Từ khoảng tháng 10 đến tháng 12 hằng năm.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="product-item">
+        <figure>
+          <div class="img-box">
+            <img src="images/mat-ong-rung.jpg" alt="Mật ong rừng tự nhiên Sốp Cộp sánh vàng">
+          </div>
+          <figcaption>Hình 3: Mật ong rừng nguyên chất sánh đặc, màu vàng cánh gián.</figcaption>
+        </figure>
+        <div class="product-info">
+          <span class="badge">Khai thác tự nhiên</span>
+          <h3>Mật ong rừng tự nhiên Sốp Cộp</h3>
+          <p>
+            Giữa những cánh rừng nguyên sinh bạt ngàn nơi vùng biên giới, đàn ong rừng tự nhiên tìm kiếm mật từ hàng trăm loài hoa dại theo mùa. Vào mùa khai thác, bà con đi rừng thu hoạch thủ công những tầng mật chín già nhất, giữ trọn vẹn hương thơm tự nhiên của đại ngàn.
+          </p>
+          <p>
+            Mật ong rừng Sốp Cộp có độ sánh đặc cao, màu vàng cánh gián trong trẻo và vị ngọt sâu, thanh mát nơi cổ họng chứ không hề gắt. Đây là nguồn dinh dưỡng quý giá thường được dùng để chăm sóc sức khỏe hằng ngày.
+          </p>
+          <ul>
+            <li><strong>Đặc điểm nhận biết:</strong> Mùi thơm hoa rừng rõ rệt, lớp bọt khí tự nhiên mịn.</li>
+            <li><strong>Cách dùng phổ biến:</strong> Pha nước ấm buổi sáng, ngâm chanh đào hoặc chế biến món ăn.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="product-item">
+        <figure>
+          <div class="img-box">
+            <img src="images/mang-kho.jpg" alt="Măng khô nứa rừng Sốp Cộp phơi nắng tự nhiên">
+          </div>
+          <figcaption>Hình 4: Măng nứa rừng Sốp Cộp xé sợi, phơi nắng thủ công.</figcaption>
+        </figure>
+        <div class="product-info">
+          <span class="badge">Chế biến thủ công</span>
+          <h3>Măng khô nứa rừng Sốp Cộp</h3>
+          <p>
+            Vào mỗi mùa mưa, khi những búp măng nứa non vươn mình khỏi lớp lá mục dưới tán rừng Mường Lèo, bà con lại lên nương hái măng về chế biến. Măng sau khi bóc vỏ được luộc kỹ nhiều lần với nước suối sạch để loại bỏ vị đắng, rồi đem xé sợi hoặc để búp phơi hoàn toàn dưới ánh nắng tự nhiên.
+          </p>
+          <p>
+            Nhờ cách làm thủ công sạch sẽ, không sử dụng hóa chất sấy khô, măng có màu vàng nâu tự nhiên, khi ngâm nở đều và nấu lên vẫn giữ được độ giòn dai cùng mùi thơm rất đặc trưng của núi rừng.
+          </p>
+          <ul>
+            <li><strong>Vùng khai thác:</strong> Vùng rừng núi xã Sốp Cộp.</li>
+            <li><strong>Món ngon tiêu biểu:</strong> Măng hầm móng giò, canh măng nấu vịt/gà, miến xào măng khô.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="gia-tri">
+      <h2>3. Điều làm nên sức hút của nông sản Sốp Cộp</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🌿</div>
+          <h3>Thuần tự nhiên</h3>
+          <p>Sản phẩm gắn liền với rừng núi, nguồn nước suối và khí hậu mát lạnh đặc trưng vùng biên giới.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🏔️</div>
+          <h3>Đậm nét văn hóa</h3>
+          <p>Chứa đựng kinh nghiệm canh tác, thu hái truyền thống qua nhiều thế hệ đồng bào dân tộc.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">✨</div>
+          <h3>An toàn &amp; chân thực</h3>
+          <p>Quy trình sơ chế thủ công, tôn trọng chất lượng nguyên bản của từng loại nông sản.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dat-mua">
+      <h2>4. Đặt mua nông sản Sốp Cộp</h2>
+      <p class="order-note">
+        Biểu mẫu đăng ký đặt mua mẫu phục vụ dự án thực hành (giá hiển thị là mức tham khảo, chưa gồm phí vận chuyển).
+      </p>
+
+      <form class="order-grid" id="orderForm">
+        <div class="form-group">
+          <label for="productSelect">Chọn nông sản</label>
+          <select id="productSelect" name="product">
+            <option value="Cam Nà Mòn" data-price="35000" data-unit="kg" selected>Cam Nà Mòn (35.000đ / kg)</option>
+            <option value="Gạo nếp tan Mường Và" data-price="45000" data-unit="kg">Gạo nếp tan Mường Và (45.000đ / kg)</option>
+            <option value="Mật ong rừng tự nhiên Sốp Cộp" data-price="250000" data-unit="chai">Mật ong rừng tự nhiên Sốp Cộp (250.000đ / chai)</option>
+            <option value="Măng khô nứa rừng Mường Lèo" data-price="220000" data-unit="kg">Măng khô nứa rừng Mường Lèo (220.000đ / kg)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quantityInput" id="quantityLabel">Số lượng (kg)</label>
+          <input type="number" id="quantityInput" name="quantity" min="1" max="100" value="2" required>
+        </div>
+
+        <div class="form-group">
+          <label for="customerName">Họ và tên người nhận</label>
+          <input type="text" id="customerName" name="name" placeholder="Ví dụ: Nguyễn Văn An" required>
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">Số điện thoại / Zalo</label>
+          <input type="tel" id="customerPhone" name="phone" placeholder="Ví dụ: 09xx xxx xxx" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="customerAddress">Địa chỉ giao hàng</label>
+          <input type="text" id="customerAddress" name="address" placeholder="Bản/xã/phường, huyện/thành phố, tỉnh" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="orderNote">Ghi chú thêm</label>
+          <textarea id="orderNote" name="note" rows="2" placeholder="Ví dụ: Chọn quả chín đều, đóng gói làm quà..."></textarea>
+        </div>
+
+        <div class="order-summary">
+          <div>Tạm tính: <strong id="totalPrice">70.000đ</strong></div>
+          <button type="submit" class="btn-order">Gửi yêu cầu đặt mua</button>
+        </div>
+
+        <div class="order-result" id="orderResult" role="status"></div>
+      </form>
+    </section>
+
+  </div>
+
+  <div class="back-to-top-wrap">
+    <a href="#top" class="back-to-top">↑ Trở về đầu trang</a>
+  </div>
+
+  <footer id="lien-he">
+    <p><strong>Trang giới thiệu Nông sản địa phương Sốp Cộp</strong> – Huyện Sốp Cộp, tỉnh Sơn La</p>
+    <p>Tìm hiểu thêm về vùng đất và con người <a href="https://sonla.gov.vn" target="_blank">tỉnh Sơn La</a></p>
+    <p>&copy; 2026 Dự án thực hành Tin học 12</p>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("orderForm");
+      const select = document.getElementById("productSelect");
+      const qtyInput = document.getElementById("quantityInput");
+      const qtyLabel = document.getElementById("quantityLabel");
+      const totalEl = document.getElementById("totalPrice");
+      const resultEl = document.getElementById("orderResult");
+
+      function formatVND(amount) {
+        return amount.toLocaleString("vi-VN") + "đ";
+      }
+
+      function updateSummary() {
+        const option = select.options[select.selectedIndex];
+        const unitPrice = Number(option.dataset.price || 0);
+        const unit = option.dataset.unit || "đơn vị";
+        const qty = Math.max(1, Number(qtyInput.value || 1));
+        qtyLabel.textContent = "Số lượng (" + unit + ")";
+        totalEl.textContent = formatVND(unitPrice * qty);
+      }
+
+      select.addEventListener("change", updateSummary);
+      qtyInput.addEventListener("input", updateSummary);
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const option = select.options[select.selectedIndex];
+        const productName = option.value;
+        const unit = option.dataset.unit || "đơn vị";
+        const qty = Math.max(1, Number(qtyInput.value || 1));
+        const name = document.getElementById("customerName").value.trim();
+        const phone = document.getElementById("customerPhone").value.trim();
+
+        resultEl.style.display = "block";
+        resultEl.innerHTML =
+          "Đã ghi nhận yêu cầu mẫu của <strong>" + name + "</strong> (" + phone + "): " +
+          "<strong>" + qty + " " + unit + " " + productName + "</strong> – Tạm tính <strong>" + totalEl.textContent + "</strong>.";
+      });
+
+      updateSummary();
+    })();
+  </script>
+
+</body>
+</html>
